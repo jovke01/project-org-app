@@ -1,0 +1,11 @@
+node_modules
+.svelte-kit
+.wrangler
+.env
+.dev.vars
+*.db
+*.db-*
+.cloudflare
+.wrangler
+.env.*
+!.env.example
