@@ -6,7 +6,9 @@ import { env } from 'cloudflare:workers';
 // Cloudflare Access handles the login. This check rejects any request that did not
 // come through it, and fails closed when Access is not configured.
 export const handle: Handle = async ({ event, resolve }) => {
-  if (dev) return resolve(event);
+  // Sub-requests are the server's own `fetch` calls while rendering a page. They carry
+  // no Access header, and the outer request has already passed this check.
+  if (dev || event.isSubRequest) return resolve(event);
 
   const { CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD } = env;
   if (!CF_ACCESS_TEAM_DOMAIN || !CF_ACCESS_AUD) {
