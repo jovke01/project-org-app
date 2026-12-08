@@ -27,19 +27,39 @@ Later deploys only need `npm run deploy`.
 
 ## Cloudflare Access
 
-Dashboard labels can differ from the ones written here.
+Cloudflare changes its dashboard often, so labels can differ from the ones written here.
+A "Git repository not connected" notice on the Worker is expected: you deploy from your
+computer.
 
-1. In Zero Trust, choose a team name. Your team domain is `<team>.cloudflareaccess.com`.
-2. Protect the Worker's hostname (its `workers.dev` address or your own domain) with a
-   self-hosted Access application.
-3. Add an Allow policy that includes only your email address.
-4. Copy the Application Audience (AUD) tag.
-5. Put the real `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` values in `.env.production`
-   and run `npm run deploy -- --secrets-file .env.production` again.
+1. Open **Workers & Pages**, your `devdeck` Worker, then the **Access** tab.
+2. Start the Zero Trust setup if offered. Choose a team name and the Free plan.
+   Cloudflare may ask for a payment method.
+3. Turn on Access for the Worker's address (its `workers.dev` address or your own domain).
+4. In the application's policy, use the action **Allow** with an **Include** rule of type
+   **Emails**, containing only your email address. With "Sign in with Cloudflare", that
+   must be the email of your Cloudflare account. Enable **One-time PIN** as a login method
+   if you want to receive a code by email instead.
+5. Copy two values:
+   - **Team domain**: `<team-name>.cloudflareaccess.com`, found in the Zero Trust settings.
+     Write it without `https://`.
+   - **Application Audience (AUD) tag**: shown for the Access application, under
+     **Zero Trust** if the Worker's tab does not show it.
+6. Replace both `pending` values in `.env.production` with them.
+7. Deploy again: `npm run deploy -- --secrets-file .env.production`. Saving the file
+   alone does not change the live app.
 
-Until the values are correct, the app refuses server requests (403 or 503). If you add
-a second hostname, protect it too and add its AUD tag, separated by a comma. Preview
-URLs are turned off in `cloudflare.config.ts`.
+Open the app and create a project to confirm that login and the database both work.
+
+If you add a second hostname, protect it too and add its AUD tag, separated by a comma.
+Preview URLs are turned off in `cloudflare.config.ts`.
+
+### Troubleshooting
+
+| What you see | Likely cause |
+| --- | --- |
+| Cloudflare says your account has no access | The policy does not include the email you signed in with, or is not attached to the application. Check the Access logs. |
+| `Forbidden` (403) after logging in | `CF_ACCESS_TEAM_DOMAIN` or `CF_ACCESS_AUD` is wrong, or you did not deploy again after changing them. |
+| `Cloudflare Access is not configured` (503) | One of the two values is not set on the Worker. |
 
 ## Change the schema
 

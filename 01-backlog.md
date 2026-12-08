@@ -3,8 +3,8 @@
 ## Next
 
 - [x] Auth: Cloudflare Access (code done)
-- [ ] Set up the Access application after the first deploy (`app/README.md`)
-- [ ] Create the Turso database and deploy to Cloudflare Workers
+- [x] Set up the Access application after the first deploy (`app/README.md`)
+- [x] Create the Turso database and deploy to Cloudflare Workers
 - [ ] Collect the next requirements
 
 ## Later ideas
