@@ -5,7 +5,7 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node", "$app/types"]
   },
   "include": ["src", "tests", "*.ts"]
 }
